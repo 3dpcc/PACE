@@ -57,7 +57,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=str, default="kitti", choices=["kitti", "nuscenes", "ford", "qnx"])
-    parser.add_argument("--multi_level", type=int, default=0, choices=[0, 1])
+    parser.add_argument("--multi_level", type=int, default=1, choices=[0, 1])
     parser.add_argument("--depths", type=int, nargs="+", default=[16, 15, 14, 13, 12, 11])
     parser.add_argument("--limit", type=int, default=None)
     args = parser.parse_args()

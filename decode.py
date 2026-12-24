@@ -121,14 +121,15 @@ if __name__ == "__main__":
     import yaml
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", type=str, default="ford", choices=["kitti", "nuscenes", "ford", "qnx"])
-    parser.add_argument("--bin_path", type=str, default="./output/Ford_02_vox1mm-0100_14.bin")
+    parser.add_argument("--dataset", type=str, default="kitti", choices=["kitti", "nuscenes", "ford", "qnx"])
+    parser.add_argument("--bin_path", type=str, default="./output/11_000000_14.bin")
+    parser.add_argument("--ckpt_path", type=str, default=None)
     args = parser.parse_args()
 
     cfg = yaml.safe_load(open(f"configs/{args.dataset}.yaml", "r"))
 
     model = Network(cfg)
-    model.load_state_dict(torch.load(f"ckpts/{args.dataset}.ckpt", weights_only=True))
+    model.load_pretrained(args.ckpt_path or f"ckpts/{args.dataset}.ckpt")
     model = model.cuda().eval()
 
     dataset = create_dataset(args.dataset)

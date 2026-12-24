@@ -188,13 +188,14 @@ if __name__ == "__main__":
     import yaml
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", type=str, default="ford", choices=["kitti", "nuscenes", "ford", "qnx"])
+    parser.add_argument("--dataset", type=str, default="kitti", choices=["kitti", "nuscenes", "ford", "qnx"])
     parser.add_argument("--code_type", type=str, default="fp", help="fp, 2s, 3s, 4s, ... , ar")
-    parser.add_argument("--level_range", type=int, nargs="+", default=[11, 12, 13, 14, 15, 16, 17])
+    parser.add_argument("--level_range", type=int, nargs="+", default=[11, 12, 13, 14, 15, 16])
     parser.add_argument("--multi_level", type=int, default=1, choices=[0, 1])
     parser.add_argument("--paths", type=str, nargs="+", default=None)
     parser.add_argument("--out_dir", type=str, default="./output")
     parser.add_argument("--log_dir", type=str, default="./results")
+    parser.add_argument("--ckpt_path", type=str, default=None)
     args = parser.parse_args()
 
     cfg = yaml.safe_load(open(f"configs/{args.dataset}.yaml", "r"))
@@ -202,7 +203,7 @@ if __name__ == "__main__":
     stages = parse_code_type(args.code_type)
 
     model = Network(cfg)
-    model.load_state_dict(torch.load(f"ckpts/{args.dataset}.ckpt", weights_only=True))
+    model.load_pretrained(args.ckpt_path or f"ckpts/{args.dataset}.ckpt")
     model = model.cuda().eval()
 
     dataset = create_dataset(args.dataset)

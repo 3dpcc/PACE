@@ -131,14 +131,13 @@ class KITTIDataset(BaseDataset):
     def __init__(self, root_dir="/zhu/data/SemanticKITTI"):
         self.root_dir = root_dir
         self.quantizer = SphericalQuantizer(qs=400.0)
-        self.name = "kitti"
 
     def get_train_paths(self, pattern="*.bin"):
         seqs = ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
 
         paths = []
         for seq in seqs:
-            seq_paths = glob.glob(f"{self.root_dir}/train/dataset/sequences/{seq}/velodyne/{pattern}", recursive=True)
+            seq_paths = glob.glob(f"{self.root_dir}/dataset/sequences/{seq}/velodyne/{pattern}", recursive=True)
             seq_paths = sorted(seq_paths)
             paths.extend(seq_paths)
 
@@ -149,7 +148,7 @@ class KITTIDataset(BaseDataset):
 
         paths = []
         for seq in seqs:
-            seq_paths = glob.glob(f"{self.root_dir}/test/dataset/sequences/{seq}/velodyne/{pattern}", recursive=True)
+            seq_paths = glob.glob(f"{self.root_dir}/dataset/sequences/{seq}/velodyne/{pattern}", recursive=True)
             seq_paths = sorted(seq_paths)
             paths.extend(seq_paths)
 

@@ -1,4 +1,18 @@
-exp_name : ford
+exp_name : pace_ford_l12_lr5e-4_b32
+
+train_path: ./data/ford/partition
+ckpt_path:
+
+lr          : 0.0005
+lr_min      : 0.00001
+warmup_steps: 20000
+epoch       : 50
+batch_size  : 32
+num_worker  : 16
+devices     : [0]
+
+log_interval       : 16
+log_on_bar_interval: 16
 
 ntoken  : 256
 nlevel  : 16

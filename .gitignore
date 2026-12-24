@@ -5,3 +5,5 @@ results/
 psnr/
 ckpts/*.ckpt
 *.log
+logs/
+data/

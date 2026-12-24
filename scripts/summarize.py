@@ -24,7 +24,7 @@ def summarize(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--path", type=str, default="results_ford_fp.csv")
+    parser.add_argument("--path", type=str, default="./results/results_kitti_fp.csv")
     args = parser.parse_args()
 
     summarize(args.path)
